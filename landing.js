@@ -470,6 +470,7 @@ const DGCSS2=`#lp.dg{--dg-p:#5B21B6;--dg-p2:#7C3AED;--dg-a:#8B8CFF;--dg-ad:#4F46
 
 .dg-hero{background:radial-gradient(120% 80% at 50% -10%,var(--dg-p2) 0%,var(--dg-d2) 45%,var(--dg-d1) 100%)!important;animation:none!important}
 .dg-glow{display:none}
+@media(max-width:860px){.dg-doc{display:flex!important;flex-direction:column;align-items:center;text-align:center}.dg-doc .dg-fl{position:static!important;animation:none!important;margin:10px 0 0;order:9}.dg-doc .dg-fl.f1{margin-top:16px}}
 .dg-fl3d{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .dg-fl3d b{position:absolute;display:block;border-radius:42% 58% 63% 37%/45% 35% 65% 55%;background:radial-gradient(circle at 30% 22%,var(--dg-al) 0%,var(--dg-p2) 38%,var(--dg-d2) 72%,var(--dg-d1) 100%);box-shadow:inset -22px -30px 60px color-mix(in srgb,var(--dg-d1) 75%,transparent),inset 16px 20px 44px color-mix(in srgb,var(--dg-al) 40%,transparent),0 34px 70px rgba(0,0,0,.35);opacity:.62;will-change:transform,border-radius;animation:dgm 17s ease-in-out infinite alternate}
 .dg-fl3d .b1{width:46%;aspect-ratio:1.25;right:-8%;top:8%}
