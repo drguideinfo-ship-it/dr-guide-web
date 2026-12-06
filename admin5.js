@@ -1,0 +1,18 @@
+/* Students tab: select + delete, cancel / reopen seat */
+let SEL=new Set();
+const stR=a=>{const cs=new Set(ROWS.filter(r=>r.status=='cancelled').map(r=>r.student_id));return a.map(x=>`<div class="c" style="display:flex;gap:10px;align-items:center"><input type="checkbox" style="width:auto;margin:0" ${SEL.has(x.id)?'checked':''} onchange="stSel('${x.id}',this.checked)"><div class="row" style="flex:1" onclick="stDet('${x.id}')"><b>${esc(x.full_name)}</b> ${cs.has(x.id)?'<span class="chip cancelled">cancelled</span>':''}${crsLine(crsOfStudent(x.id))}<small>${esc(x.student_code)} · ${esc(x.phone||'')}</small></div></div>`).join('')||'<div class="c">No students found</div>'};
+function stSel(id,on){on?SEL.add(id):SEL.delete(id);$('#dn').textContent=SEL.size}
+async function stuPage(){SL=await q(sb.from('students').select('*').order('created_at',{ascending:false}));SEL=new Set();return `<input id="sq" placeholder="Search name / phone / code" onkeyup="stList()"><div class="g"><button class="s" onclick="stAll()">Select all shown</button><button style="background:#c00" onclick="stDelSel()">Delete selected (<span id="dn">0</span>)</button></div><div id="stl">${stR(SL)}</div>`}
+const stFiltered=()=>{const t=$('#sq').value.toLowerCase();return SL.filter(x=>(x.full_name+(x.phone||'')+x.student_code).toLowerCase().includes(t))};
+function stList(){$('#stl').innerHTML=stR(stFiltered())}
+function stAll(){stFiltered().forEach(x=>SEL.add(x.id));$('#stl').innerHTML=stR(stFiltered());$('#dn').textContent=SEL.size}
+async function stDelSel(){const ids=[...SEL];if(!ids.length){alert('Select students first');return}
+ const names=SL.filter(s=>SEL.has(s.id)).map(s=>s.full_name);
+ if(!confirm('Permanently delete '+ids.length+' student(s)?\n\n'+names.slice(0,8).join(', ')+(names.length>8?' ...':'')+'\n\nTheir fees, payments, agent/dealer commissions and collections are deleted too. This cannot be undone (a record is kept in the audit log).'))return;
+ if(prompt('Type DELETE to confirm')!=='DELETE')return;
+ await run(async()=>{await q(sb.rpc('admin_delete_students',{p_ids:ids}));SEL=new Set();go('stu')})}
+function stDelOne(id){SEL=new Set([id]);stDelSel()}
+async function seatCancel(aid){const r=prompt('Reason for cancelling this seat?');if(!r)return;await run(async()=>{await q(sb.from('admissions').update({status:'cancelled',cancel_reason:r,cancelled_on:T()}).eq('id',aid));go('stu')})}
+async function seatReopen(aid){if(!confirm('Reopen this seat?'))return;await run(async()=>{await q(sb.from('admissions').update({status:'confirmed',cancel_reason:null,cancelled_on:null}).eq('id',aid));go('stu')})}
+function stDet(id){const x=SL.find(s=>s.id==id),ad=ROWS.filter(r=>r.student_id==id);BK="stDet('"+id+"')";
+ page(`<h3>${esc(x.full_name)}</h3><div class="c"><small>Code</small>${esc(x.student_code)}<small>Phone</small>${esc(x.phone)}<small>Email</small>${esc(x.email)}<small>Date of birth</small>${dt(x.dob)}<small>Address</small>${esc(x.address)}<small>Father</small>${esc(x.father_name)}<small>Mother</small>${esc(x.mother_name)}</div><div class="g"><button class="s" onclick="stEdit('${id}')">Edit details</button><button style="background:#c00" onclick="stDelOne('${id}')">Delete student</button></div><h3>Admissions</h3>${ad.map(r=>`<div class="c"><div class="row" onclick="acct('${r.admission_id}')"><b>${esc(r.college_name)}</b> · ${esc(r.course_name)} ${chip(r.status)}<small>Source: ${esc(r.dealer_name)} · tap for payments</small></div>${r.status=='cancelled'?`<button class="s" onclick="seatReopen('${r.admission_id}')">Reopen seat</button>`:`<button class="s" onclick="seatCancel('${r.admission_id}')">Cancel seat</button>`}</div>`).join('')||'<div class="c">No admission</div>'}`,null,0,"go('stu')")}
