@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B4FD6"/><stop offset="1" stop-color="#4B2E83"/></linearGradient></defs><g transform="translate(150,150) scale(1.1363636363636365)">
-<circle r="122" fill="none" stroke="#22C7D6" stroke-width="3" opacity=".7"/>
 <circle r="110" fill="url(#g)"/>
 <path fill="#fff" fill-rule="evenodd" d="M -42,-60 H 6 C 40,-60 62,-34 62,0 C 62,34 40,60 6,60 H -42 Z M -18,-36 H 4 C 24,-36 36,-20 36,0 C 36,20 24,36 4,36 H -18 Z"/>
 <path fill="#22C7D6" d="M 9,-26 C 11,-9 13,-7 30,0 C 13,7 11,9 9,26 C 7,9 5,7 -12,0 C 5,-7 7,-9 9,-26 Z"/>
