@@ -426,7 +426,7 @@ const lpA=(id,t)=>`<a href="#${id}" onclick="lpGo('${id}',event)">${t}</a>`;
 const lpTop=()=>`<header class="dg-top"><div class="dg-bar"><a class="dg-brand" href="#" onclick="event.preventDefault();window.scrollTo(0,0)" aria-label="Dr Guide, back to the top"><img src="logo-dark.svg" alt="Dr Guide" width="150" height="52"></a>
 <nav class="dg-nav" aria-label="Main">${lpA('about','About')}${lpA('services','Services')}${lpA('how','Process')}${lpA('faq','FAQ')}${lpA('enquire','Contact')}<a href="#notes" onclick="toNotes(event)">Notes</a></nav>
 <div class="dg-act"><a class="dg-btn dg-sm" href="#enquire" onclick="lpGo('enquire',event)">Enquire</a><button type="button" class="dg-btn dg-sm dg-ol" onclick="toLogin()">Login</button></div></div></header>`;
-const lpHero=()=>`<section class="dg-hero" aria-labelledby="lp-h1"><div class="dg-glow g1"></div><div class="dg-glow g2"></div><canvas class="dg-fx" aria-hidden="true"></canvas><div class="dg-wrap dg-herogrid"><div class="dg-herotxt"><span class="dg-badge"><i></i>Dr Guide · Malappuram</span>
+const lpHero=()=>`<section class="dg-hero" aria-labelledby="lp-h1"><div class="dg-glow g1"></div><div class="dg-glow g2"></div><div class="dg-fl3d" aria-hidden="true"><b class="b1"></b><b class="b2"></b><b class="b3"></b><b class="b4"></b><b class="b5"></b><i class="sc"></i></div><div class="dg-wrap dg-herogrid"><div class="dg-herotxt"><span class="dg-badge"><i></i>Dr Guide · Malappuram</span>
 <h1 id="lp-h1" class="dg-h1">Admissions &amp; Career Guidance by <em>Dr. Anjoom</em></h1>
 <p class="dg-lead">Honest advice on courses and colleges, and complete support from your first question to your joining day. Personally led by Dr. Anjoom Ponneth.</p>
 <div class="dg-cta"><a class="dg-btn dg-aq" href="#enquire" onclick="lpGo('enquire',event)">Book a counselling call</a><a class="dg-btn dg-gl" href="${lpWa('Hello Dr Guide, I would like to know more about courses and admissions.')}" target="_blank" rel="noopener noreferrer">${lpWaI()}WhatsApp us</a></div>
@@ -468,6 +468,19 @@ const DGCSS2=`#lp.dg{--dg-p:#5B21B6;--dg-p2:#7C3AED;--dg-a:#8B8CFF;--dg-ad:#4F46
 #lp.dg[data-t="indigo"]{--dg-p:#0B7A55;--dg-p2:#10A675;--dg-a:#34D399;--dg-ad:#0B8A60;--dg-d1:#06182E;--dg-d2:#0B2E4A;--dg-h:#0A2540;--dg-t1:#F5FBF8;--dg-t2:#E6F6EF;--dg-bd:#DDEFE6;--dg-bd2:#C3E2D3;--dg-al:#6EE7B7;--dg-as:#BFF3DC;--dg-tx:#3D5A55;--dg-mu:#5F7A74;--dg-ink:#0B2430;--dg-ic1:#DDF5EA;--dg-ic2:#D3F0E4}
 #lp.dg[data-t="ocean"]{--dg-p:#111111;--dg-p2:#2B2B2B;--dg-a:#FFD400;--dg-ad:#B58A00;--dg-d1:#0A0A0A;--dg-d2:#1C1C1C;--dg-h:#111111;--dg-t1:#FFFEF7;--dg-t2:#F7F4E6;--dg-bd:#ECE8D6;--dg-bd2:#DAD3B5;--dg-al:#FFE45C;--dg-as:#FFF1A8;--dg-tx:#4A4A44;--dg-mu:#74736A;--dg-ink:#161616;--dg-ic1:#FFF6C2;--dg-ic2:#FFF1A8}
 
+.dg-hero{background:radial-gradient(120% 80% at 50% -10%,var(--dg-p2) 0%,var(--dg-d2) 45%,var(--dg-d1) 100%)!important;animation:none!important}
+.dg-glow{display:none}
+.dg-fl3d{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.dg-fl3d b{position:absolute;display:block;border-radius:42% 58% 63% 37%/45% 35% 65% 55%;background:radial-gradient(circle at 30% 22%,var(--dg-al) 0%,var(--dg-p2) 38%,var(--dg-d2) 72%,var(--dg-d1) 100%);box-shadow:inset -22px -30px 60px color-mix(in srgb,var(--dg-d1) 75%,transparent),inset 16px 20px 44px color-mix(in srgb,var(--dg-al) 40%,transparent),0 34px 70px rgba(0,0,0,.35);opacity:.62;will-change:transform,border-radius;animation:dgm 17s ease-in-out infinite alternate}
+.dg-fl3d .b1{width:46%;aspect-ratio:1.25;right:-8%;top:8%}
+.dg-fl3d .b2{width:34%;aspect-ratio:1;left:-10%;bottom:-12%;animation-duration:21s;animation-delay:-6s;opacity:.5}
+.dg-fl3d .b3{width:18%;aspect-ratio:1;right:34%;bottom:10%;animation-duration:13s;animation-delay:-3s;opacity:.7}
+.dg-fl3d .b4{width:13%;aspect-ratio:1;left:30%;top:6%;animation-duration:15s;animation-delay:-9s;opacity:.55}
+.dg-fl3d .b5{width:16%;aspect-ratio:1;right:6%;bottom:-4%;animation-duration:19s;animation-delay:-11s;opacity:.65}
+.dg-fl3d .sc{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--dg-d1) 78%,transparent) 0%,color-mix(in srgb,var(--dg-d1) 40%,transparent) 48%,transparent 75%)}
+@keyframes dgm{0%{border-radius:42% 58% 63% 37%/45% 35% 65% 55%;transform:translate3d(0,0,0) rotate(0) scale(1)}33%{border-radius:61% 39% 44% 56%/55% 62% 38% 45%;transform:translate3d(-3%,5%,0) rotate(14deg) scale(1.06)}66%{border-radius:38% 62% 55% 45%/60% 40% 60% 40%;transform:translate3d(4%,-4%,0) rotate(-10deg) scale(.96)}100%{border-radius:55% 45% 38% 62%/40% 58% 42% 60%;transform:translate3d(-2%,-6%,0) rotate(22deg) scale(1.1)}}
+@media(max-width:860px){.dg-fl3d b{opacity:.5}.dg-fl3d .b1{width:70%;right:-25%;top:52%}.dg-fl3d .b2{width:55%}.dg-fl3d .sc{background:linear-gradient(180deg,color-mix(in srgb,var(--dg-d1) 70%,transparent),color-mix(in srgb,var(--dg-d1) 25%,transparent))}}
+@media(prefers-reduced-motion:reduce){.dg-fl3d b{animation:none}}
 .dg-fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .dg-hero{background-size:180% 180%;animation:dgbg 18s ease-in-out infinite alternate}@keyframes dgbg{0%{background-position:0% 40%}100%{background-position:100% 60%}}
 .dg-glow.g1{animation:dgo1 14s ease-in-out infinite alternate}.dg-glow.g2{animation:dgo2 17s ease-in-out infinite alternate}
