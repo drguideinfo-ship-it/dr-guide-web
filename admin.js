@@ -30,7 +30,7 @@ const FM=()=>({
  link:{t:'Link login to role',f:[{n:'email',l:'Login email (created in Supabase Authentication)'},{n:'role',l:'Role',o:[['student','Student'],['dealer','Dealer'],['agent','Agent'],['admin','Admin'],['ceo','CEO']]},{n:'name',l:'Full name'},{n:'user',l:'User ID shown to person (optional)',opt:1},{n:'dealer',l:'Dealer/agent record (for dealer/agent)',o:[['','— none —']].concat(DL())},{n:'code',l:'Student code (for students)',opt:1}],
   run:async v=>{await q(sb.rpc('admin_link_login',{p_email:v.email.trim(),p_role:v.role,p_name:v.name,p_username:v.user||null,p_dealer:v.dealer||null,p_student_code:v.code||null}))}}
 });
-const AM=[['clg','Colleges and courses (list · edit · delete)'],['pm','Agents and dealers (list · edit · delete)'],['mkt','Marketing materials (links · logos · states)'],['wiz','＋ Add student (full flow)'],['colfee','＋ College fee preset'],['college','＋ College'],['course','＋ Course'],['agent','＋ Agent'],['dealer','＋ Dealer'],['linkx','＋ Link login to role']];
+const AM=[['clg','Colleges and courses (list · edit · delete)'],['pm','Agents and dealers (list · edit · delete)'],['wiz','＋ Add student (full flow)'],['college','＋ College'],['course','＋ Course'],['agent','＋ Agent'],['dealer','＋ Dealer'],['linkx','＋ Link login to role']];
 function admHome(){return `<div class="g">${AM.map(a=>`<button class="s" style="padding:16px;margin-bottom:8px" onclick="${a[0]=='wiz'?'wizStart()':a[0]=='colfee'?'presetOpen()':a[0]=='linkx'?'linkOpen()':`openForm('${a[0]}')`}">${a[1]}</button>`).join('')}</div>`}
 /* a long College – Course list gets a search box above it */
 const SELSRC={};

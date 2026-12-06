@@ -34,12 +34,12 @@ async function notiOpen(id){const n=NR[id];if(!n)return;const b="go('noti')";
 
 /* ---------- Helpdesk ---------- */
 let HF={k:'',s:'open',r:'',q:''},TKR=[],TKCUR='';
-/* Helpdesk is not part of Dr Guide */;
+NT.admin.help=NT.ceo.help=hdPage;
 const PREF={female:'Female counselor',experienced:'Experienced counselor',any:'Anyone'};
 async function hdPage(){let ts;try{ts=await qAll(()=>sb.from('tickets').select('*').order('created_at',{ascending:false}).order('id'))}catch(e){page(need(13),tabsFor(),TAB);return}
  TKR=ts;TKB="go('help')";
  const open=ts.filter(t=>!['resolved','closed'].includes(t.status)).length,priv=ts.filter(t=>t.kind=='private'&&!['resolved','closed'].includes(t.status)).length;
- page(`<h3>Helpdesk</h3><div class="g">${card('Open',open)}${card('Open private messages',priv)}</div>${me.role=='admin'?'<button class="s" onclick="cnPage()">Counselors</button>':''}
+ page(`<h3>Helpdesk</h3><div class="g">${card('Open',open)}${card('Open private messages',priv)}</div>
  <div class="g"><select onchange="HF.k=this.value;hdList()"><option value="">All types</option><option value="ticket"${HF.k=='ticket'?' selected':''}>Tickets</option><option value="private"${HF.k=='private'?' selected':''}>Private messages</option></select><select onchange="HF.s=this.value;hdList()"><option value="open"${HF.s=='open'?' selected':''}>Open</option><option value="done"${HF.s=='done'?' selected':''}>Resolved / closed</option><option value=""${HF.s==''?' selected':''}>All</option></select><select onchange="HF.r=this.value;hdList()"><option value="">All roles</option>${['student','agent','dealer'].map(r=>`<option value="${r}"${HF.r==r?' selected':''}>${r}</option>`).join('')}</select><input id="hq" placeholder="Search no / name / subject" value="${esc(HF.q)}" oninput="HF.q=this.value;hdList()"></div><div id="hl"></div>`,tabsFor(),TAB);hdList()}
 function hdList(){const t=HF.q.toLowerCase(),shut=x=>['resolved','closed'].includes(x.status);
  const r=TKR.filter(x=>(!HF.k||x.kind==HF.k)&&(!HF.s||(HF.s=='open'?!shut(x):shut(x)))&&(!HF.r||x.author_role==HF.r)&&(!t||(('#'+x.ticket_no)+' '+(x.author_name||'')+' '+x.subject+' '+x.category).toLowerCase().includes(t)));

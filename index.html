@@ -76,8 +76,6 @@ main{max-width:1560px;grid-template-columns:repeat(auto-fill,minmax(470px,1fr))}
 <script src="admin9.js"></script>
 <script src="admin10.js"></script>
 <script src="admin11.js"></script>
-<script src="admin12.js"></script>
-<script src="admin13.js"></script>
 <script src="admin14.js"></script>
 <script src="admin15.js"></script>
 <script src="admin16.js"></script>
@@ -109,7 +107,7 @@ const dt=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short
 const dir=p=>p=='dealer'?'Dealer → Dr Guide':p=='academiczz'?'Dr Guide → Agent':'';
 const q=async p=>{let r;try{r=await p}catch(e){throw netErr(e)}if(r.error)throw netErr(r.error);return r.data||[]};
 let sb,me,sid,TAB,ROWS=[],CID,F={y:'',s:''};
-const ST=[['fees','Fees'],['pay','Payments'],['docs','Documents'],['notes','Notes'],['aca','Dr Guide']];
+const ST=[['fees','Fees'],['pay','Payments'],['docs','Documents'],['notes','Notes'],['help','Help'],['aca','Dr Guide']];
 const XT=[['ov','Overview'],['col','Colleges'],['src','Sources'],['due','Overdue fees']];
 const SO=[['','Active (excl. cancelled)'],['confirmed','Confirmed'],['in_progress','In progress'],['documents_pending','Documents pending'],['completed','Completed'],['cancelled','Cancelled'],['withdrawn','Withdrawn']];
 
@@ -119,7 +117,7 @@ function navKeep(){const nv=A.querySelector('nav');if(!nv)return;nv.scrollLeft=N
  if(on){const nr=nv.getBoundingClientRect(),br=on.getBoundingClientRect(),l=br.left-nr.left+nv.scrollLeft;if(l<nv.scrollLeft||l+br.width>nv.scrollLeft+nv.clientWidth)nv.scrollLeft=Math.max(0,l-(nv.clientWidth-br.width)/2)}
  NAVSL=nv.scrollLeft;nv.addEventListener('scroll',()=>{NAVSL=nv.scrollLeft},{passive:true})}
 /* Admin / CEO: the many tabs are grouped into 5 sections (a section bar, then the tabs of the open section). Every tab keeps working. */
-const SEC=[['Overview',['ov','noti','bday']],['Lead Management',['leads','enq','src']],['Admissions & Colleges',['stu','col','due','mat']],['Finance & Partners',['agp','dlc']],['Office',['hst','hatt','pex','pay','inc','oex','odoc','rep']],['Administration',['usr','help','notes','pred','adm','aca']]];
+const SEC=[['Overview',['ov','noti','bday']],['Lead Management',['leads','enq','src']],['Admissions & Colleges',['stu','col','due']],['Finance & Partners',['agp','dlc']],['Office',['hst','hatt','pex','pay','inc','oex','odoc','rep']],['Administration',['usr','help','notes','pred','adm','aca']]];
 function secNav(tabs,cur){if(!tabs||tabs.length<8||!me||(me.role!='admin'&&me.role!='ceo'))return null;
  const known=SEC.flatMap(g=>g[1]),g=SEC.map(([n,ks])=>[n,ks.map(k=>tabs.find(t=>t[0]==k)).filter(Boolean)]);const left=tabs.filter(t=>!known.includes(t[0]));if(left.length)g[5][1]=g[5][1].concat(left);
  const nb=String(((tabs.find(t=>t[0]=='noti')||[])[1])||'').replace('Notifications','').trim(),gr=g.filter(x=>x[1].length);let a=gr.findIndex(x=>x[1].some(t=>t[0]==cur));if(a<0)a=0;

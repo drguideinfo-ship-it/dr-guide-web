@@ -199,12 +199,7 @@ function odForm(){const k=OD.k,pk=OD.mode=='app';
  return `<div class="g">${odI('agent_name','Agent name')}${odI('phone','Agent phone (optional)',{im:'tel',max:15})}</div>${odStRows()}`}
 async function odLoadCols(){if(OD.colLoading)return;OD.colLoading=1;try{OD.cols=await odCall('odoc_colleges')||[]}catch(e){OD.cols=[]}OD.colLoading=0;odDraw()}
 async function odPresets(id){if(!id)return;try{OD.presets=await odCall('odoc_fee_presets',{p_college:id})||[]}catch(e){OD.presets=[]}odDraw()}
-function odPresetBox(){const P=OD.presets,cid=OD.f.college_id||((OD.cols||[]).find(c=>c.name==OD.f.college)||{}).id;
- if(!P){return cid?`<div class="c"><small>Fee table: type the rows below, or </small><button class="s" onclick="odPresets('${esc(cid)}')">load the fee presets of this college</button></div>`:'<div class="c"><small>Fee table: type the rows below by hand. (Pick the college from the list above to load its fee presets.)</small></div>'}
- if(!P.length)return '<div class="c"><small>No fee preset for this college. Type the fee rows below.</small></div>';
- const mine=P.find(p=>p.course==OD.f.course);
- return `<div class="c"><b>Fee preset (College fees tab)</b><label for="od_pc">Course</label><select id="od_pc"><option value="">Choose a course</option>${P.map((p,i)=>`<option value="${i}"${p.course==OD.f.course?' selected':''}>${esc(p.course)}</option>`).join('')}</select>
-  <label style="display:block;margin:6px 0"><input type="checkbox" id="od_ph"> Include hostel fee (where the preset has it)</label><button class="s" onclick="odApplyPreset()">Fill the fee table</button>${mine?'':''}</div>`}
+function odPresetBox(){return ''}
 function odApplyPreset(){const i=document.getElementById('od_pc').value;if(i==='')return;const p=OD.presets[+i],h=document.getElementById('od_ph').checked;OD.f.course=p.course;if(!OD.f.duration)OD.f.duration=p.years+' year'+(p.years>1?'s':'');
  OD.rows=[];(p.fees||[]).forEach((a,j)=>OD.rows.push({l:'Year '+(j+1)+' tuition fee',a:a}));if(h&&p.hostel)for(let j=0;j<p.years;j++)OD.rows.push({l:'Year '+(j+1)+' hostel fee',a:p.hostel});if(p.one_time)OD.rows.push({l:'Admission / one-time fee (first year only)',a:p.one_time});odDraw()}
 function odRowsBox(){const R=OD.rows;return `<div class="c"><b>Fee table (you can change any row for this letter)</b>${R.map((r,i)=>`<div class="g"><div><input value="${esc(r.l)}" maxlength="70" aria-label="Fee name" oninput="OD.rows[${i}].l=this.value"></div><div><input value="${esc(r.a)}" inputmode="decimal" aria-label="Amount" oninput="OD.rows[${i}].a=this.value;odTot()"> <button class="s" onclick="OD.rows.splice(${i},1);odDraw()" aria-label="Remove">✕</button></div></div>`).join('')}

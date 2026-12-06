@@ -18,7 +18,7 @@ const HOME = new URL('./', self.registration.scope).href;
 /* every file the app needs to start. A file that is missing on the site is skipped, it does not stop the install. */
 const SHELL = ['./', 'manifest.json', 'config.js', 'px.js', 'landing.js', 'app8.js', 'pwa.js',
   'admin.js', 'admin2.js', 'admin3.js', 'admin4.js', 'admin5.js', 'admin6.js', 'admin7.js', 'admin8.js', 'admin9.js',
-  'admin10.js', 'admin11.js', 'admin12.js', 'admin13.js', 'admin14.js', 'admin15.js', 'admin16.js', 'admin17.js', 'admin18.js', 'admin19.js', 'admin21.js', 'hr1.js', 'hr2.js', 'hr3.js', 'hr4.js', 'hr5.js', 'hr6.js', 'hr7.js', 'hr8.js', 'hr9.js', 'hr10.js', 'hr11.js', 
+  'admin10.js', 'admin11.js', 'admin14.js', 'admin15.js', 'admin16.js', 'admin17.js', 'admin18.js', 'admin19.js', 'admin21.js', 'hr1.js', 'hr2.js', 'hr3.js', 'hr4.js', 'hr5.js', 'hr6.js', 'hr7.js', 'hr8.js', 'hr9.js', 'hr10.js', 'hr11.js', 
   'icon.svg', 'logo.svg', 'logo-dark.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 /* the Supabase JavaScript library on the CDN: a fixed, versioned script file (not the Supabase service itself) */
